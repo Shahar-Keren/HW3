@@ -11,7 +11,7 @@ public class Polynomial {
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		this.coefficients = new double[1]
+		this.coefficients = new double[1];
 	}
 
 	/*
@@ -77,8 +77,14 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		double[] addedCoefficients = new  double[Math.max(this.getDegree(), polynomial.getDegree()) + 1];
+	  
+		for (int i = 0; i < addedCoefficients.length; i++){
+			addedCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+
+		Polynomial newPolynomial = new  Polynomial(addedCoefficients);
+		return newPolynomial;
 	}
 
 	/*
@@ -87,8 +93,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] newCoefficients = new double[this.getDegree() + 1];
+		for (int i = 0; i < newCoefficients.length; i++){
+			newCoefficients[i] = a*coefficients[i];
+		}
+		Polynomial newPolynomial = new  Polynomial(newCoefficients);
+		return newPolynomial;
 	}
 
 	/*
