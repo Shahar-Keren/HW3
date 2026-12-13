@@ -35,9 +35,8 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		for (int i = coefficients.length - 1; i >= 0; i--){
-			if (this.getCoefficient(i) != 0) 
-				return i;
-			
+			if (coefficients[i] != 0) 
+				return i;	
 		}
 		return 0;
 	}
@@ -49,7 +48,7 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		if (n > this.getDegree())
+		if (n >= coefficients.length)
 			return 0.0;
 		return coefficients[n];
 	}
