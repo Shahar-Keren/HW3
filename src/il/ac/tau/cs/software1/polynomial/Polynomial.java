@@ -83,8 +83,8 @@ public class Polynomial {
 			addedCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
 		}
 
-		Polynomial newPolynomial = new  Polynomial(addedCoefficients);
-		return newPolynomial;
+		
+		return new Polynomial(addedCoefficients);
 	}
 
 	/*
@@ -97,8 +97,8 @@ public class Polynomial {
 		for (int i = 0; i < newCoefficients.length; i++){
 			newCoefficients[i] = a*coefficients[i];
 		}
-		Polynomial newPolynomial = new  Polynomial(newCoefficients);
-		return newPolynomial;
+
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
@@ -121,8 +121,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = this.getDegree();
+		if (degree == 0) 
+			return new Polynomial();
+		double[] newCoefficient = new double[degree];
+		for(int i = 1; i <= newCoefficient.length; i++){
+			newCoefficient[i - 1] = coefficients[i] * i;
+		}
+
+		return new Polynomial(newCoefficient);
 	}
 
 	/*
